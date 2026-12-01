@@ -1,1 +1,83 @@
-[]
+[
+  {
+    "id": "cluster-set",
+    "title": "Cluster set: mais volume em menos tempo",
+    "tag": "Treino",
+    "date": "2026-12-01T12",
+    "cover": "CLUSTER SET|*MAIS VOLUME*|EM MENOS TEMPO",
+    "instagram": "https://www.instagram.com/reel/DgarZuuPrjk/",
+    "embed": "https://www.instagram.com/reel/DgarZuuPrjk/embed/"
+  },
+  {
+    "id": "dor-do-dia-seguinte",
+    "title": "A dor do dia seguinte não é ácido lático",
+    "tag": "Fisiologia",
+    "date": "2026-11-29T23",
+    "cover": "A DOR DO DIA|SEGUINTE|*NÃO É ÁCIDO*|*LÁTICO*",
+    "instagram": "https://www.instagram.com/reel/DgaKXk9BvLE/",
+    "embed": "https://www.instagram.com/reel/DgaKXk9BvLE/embed/"
+  },
+  {
+    "id": "sprint-despenca",
+    "title": "Por que seu sprint despenca?",
+    "tag": "Bioquímica",
+    "date": "2026-11-29T22",
+    "cover": "POR QUE SEU|*SPRINT*|DESPENCA?",
+    "instagram": "https://www.instagram.com/reel/DgYdvKnh8tQ/",
+    "embed": "https://www.instagram.com/reel/DgYdvKnh8tQ/embed/"
+  },
+  {
+    "id": "insuficiencia-ativa",
+    "title": "Dobra o punho e tenta fechar a mão. Sentiu?",
+    "tag": "Biomecânica",
+    "date": "2026-11-29T21",
+    "cover": "DOBRA O PUNHO|E TENTA FECHAR|*A MÃO.*|*SENTIU?*",
+    "instagram": "https://www.instagram.com/reel/DgXkfz1BQhW/",
+    "embed": "https://www.instagram.com/reel/DgXkfz1BQhW/embed/"
+  },
+  {
+    "id": "fibras-tortas",
+    "title": "Por que fibras tortas fazem mais força",
+    "tag": "Biomecânica",
+    "date": "2026-11-29T20",
+    "cover": "POR QUE|FIBRAS TORTAS|*FAZEM MAIS FORÇA*",
+    "instagram": "https://www.instagram.com/reel/DgU0882Ot7s/",
+    "embed": "https://www.instagram.com/reel/DgU0882Ot7s/embed/"
+  },
+  {
+    "id": "patela-quadriceps",
+    "title": "Sem esse osso, seu quadríceps faria +30% de esforço",
+    "tag": "Biomecânica",
+    "date": "2026-11-28T23",
+    "cover": "SEM ESSE OSSO|SEU QUADRÍCEPS|*FARIA +30%*|*DE ESFORÇO*",
+    "instagram": "https://www.instagram.com/reel/DgV6Dk2BfeA/",
+    "embed": "https://www.instagram.com/reel/DgV6Dk2BfeA/embed/"
+  },
+  {
+    "id": "emagrecer-sem-fome",
+    "title": "Dá pra emagrecer sem sentir fome?",
+    "tag": "Fisiologia",
+    "date": "2026-11-28T22",
+    "cover": "DÁ PRA|EMAGRECER|*SEM SENTIR*|*FOME?*",
+    "instagram": "https://www.instagram.com/reel/DgU_qKrBh3o/",
+    "embed": "https://www.instagram.com/reel/DgU_qKrBh3o/embed/"
+  },
+  {
+    "id": "carga-maxima-velocidade",
+    "title": "Por que você não levanta rápido a carga máxima?",
+    "tag": "Biomecânica",
+    "date": "2026-11-28T21",
+    "cover": "POR QUE VOCÊ|*NÃO LEVANTA*|RÁPIDO A CARGA|*MÁXIMA?*",
+    "instagram": "https://www.instagram.com/reel/DgTIGTEB4g5/",
+    "embed": "https://www.instagram.com/reel/DgTIGTEB4g5/embed/"
+  },
+  {
+    "id": "biceps-70kg",
+    "title": "Seu bíceps faz 70 kg de força?",
+    "tag": "Biomecânica",
+    "date": "2026-11-28T20",
+    "cover": "SEU BÍCEPS FAZ|*70 KG*|DE FORÇA?",
+    "instagram": "https://www.instagram.com/reel/DgSdmCxBT6j/",
+    "embed": "https://www.instagram.com/reel/DgSdmCxBT6j/embed/"
+  }
+]
