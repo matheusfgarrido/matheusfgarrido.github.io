@@ -1,5 +1,14 @@
 [
   {
+    "id": "ponto-otimo-musculo",
+    "title": "Seu músculo tem um ponto ótimo",
+    "tag": "Fisiologia",
+    "date": "2026-12-01T19",
+    "cover": "SEU MÚSCULO|TEM UM|*PONTO ÓTIMO*",
+    "instagram": "https://www.instagram.com/reel/DgbAJBNB6kl/",
+    "embed": "https://www.instagram.com/reel/DgbAJBNB6kl/embed/"
+  },
+  {
     "id": "cluster-set",
     "title": "Cluster set: mais volume em menos tempo",
     "tag": "Treino",
