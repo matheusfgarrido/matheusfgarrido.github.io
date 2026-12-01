@@ -76,11 +76,50 @@ h1 b{color:var(--red);font-weight:600}
 .stat span{font-size:9.5px;color:var(--ink-3)}
 
 /* abas */
-.tabs{position:relative;display:grid;grid-template-columns:1fr 1fr;padding:4px;background:var(--panel);border:1px solid var(--line);border-radius:11px}
+.tabs{--n:2;--i:0;position:relative;display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));padding:4px;background:var(--panel);border:1px solid var(--line);border-radius:11px}
 .tab{position:relative;z-index:1;min-height:42px;font-size:11px;color:var(--ink-3);transition:color .3s var(--ease)}
+.tab[hidden]{display:none}
 .tab[aria-selected="true"]{color:var(--bg)}
-.ind{position:absolute;top:4px;bottom:4px;left:4px;width:calc(50% - 4px);background:var(--ink);border-radius:8px;transition:transform .45s var(--ease)}
-.tabs[data-on="redes"] .ind{transform:translateX(100%)}
+.ind{position:absolute;top:4px;bottom:4px;left:4px;width:calc((100% - 8px) / var(--n));background:var(--ink);border-radius:8px;transform:translateX(calc(100% * var(--i)));transition:transform .45s var(--ease)}
+
+/* conteúdos: grade de capas */
+.vgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.vcard{display:flex;flex-direction:column;gap:8px;text-align:left;animation:rise .6s var(--ease) both}
+.vthumb{position:relative;aspect-ratio:9/16;border-radius:10px;overflow:hidden;background:var(--panel);border:1px solid var(--line);transition:border-color .3s var(--ease),transform .3s var(--ease)}
+.vthumb img,.vthumb video{width:100%;height:100%;object-fit:cover;display:block;transition:transform .6s var(--ease)}
+.vcard:hover .vthumb{border-color:rgba(227,23,45,.7);transform:translateY(-2px)}
+.vcard:hover .vthumb img{transform:scale(1.04)}
+.vthumb::after{content:"";position:absolute;inset:auto 0 0 0;height:45%;background:linear-gradient(to top,rgba(10,10,11,.85),transparent)}
+.vplay{position:absolute;left:50%;top:50%;width:46px;height:46px;margin:-23px 0 0 -23px;border-radius:50%;background:rgba(10,10,11,.55);border:1px solid rgba(255,255,255,.25);display:grid;place-items:center;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);z-index:1;transition:transform .3s var(--ease),background .3s var(--ease)}
+.vcard:hover .vplay{transform:scale(1.08);background:rgba(227,23,45,.85)}
+.vdur{position:absolute;right:8px;bottom:8px;z-index:1;font-size:10px;color:#e8e8e4}
+.vnum{position:absolute;left:8px;top:8px;z-index:1;font-size:9.5px;color:#e8e8e4;background:rgba(10,10,11,.55);border-radius:4px;padding:3px 6px}
+.vtitle{font-size:13.5px;font-weight:500;line-height:1.3;color:var(--ink);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.vtag{font-size:9.5px;color:var(--ink-3)}
+
+/* player tela cheia, rolagem vertical como Reels */
+.player{position:fixed;inset:0;z-index:50;background:#000;display:none}
+.player.on{display:block}
+.feed{position:absolute;inset:0;overflow-y:auto;scroll-snap-type:y mandatory;overscroll-behavior:contain;scrollbar-width:none}
+.feed::-webkit-scrollbar{display:none}
+.slide{position:relative;height:100%;height:100dvh;scroll-snap-align:start;scroll-snap-stop:always;display:grid;place-items:center;background:#000}
+.slide video{width:100%;height:100%;object-fit:contain;max-width:calc(100dvh * 9 / 16);background:#000}
+.shade{position:absolute;inset:auto 0 0 0;height:40%;background:linear-gradient(to top,rgba(0,0,0,.75),transparent);pointer-events:none}
+.meta{position:absolute;left:18px;right:80px;bottom:calc(26px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:8px;pointer-events:none}
+.meta .mono{font-size:10px;color:#e3172d}
+.meta h3{font-size:17px;font-weight:600;line-height:1.3;letter-spacing:-.01em}
+.meta a{pointer-events:auto;align-self:flex-start;font-size:10.5px;color:#e8e8e4;border-bottom:1px solid var(--red);padding:6px 0 3px}
+.bar{position:absolute;left:0;right:0;bottom:0;height:3px;background:rgba(255,255,255,.15)}
+.bar i{display:block;height:100%;width:0;background:var(--red)}
+.pbtn{position:absolute;z-index:3;width:44px;height:44px;border-radius:50%;background:rgba(20,20,22,.6);border:1px solid rgba(255,255,255,.18);display:grid;place-items:center;color:#fff;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.pclose{top:calc(14px + env(safe-area-inset-top));right:14px}
+.pmute{top:calc(66px + env(safe-area-inset-top));right:14px}
+.pcount{position:absolute;z-index:3;top:calc(26px + env(safe-area-inset-top));left:18px;font-size:10.5px;color:#d8d8d4}
+.paused-ico{position:absolute;left:50%;top:50%;width:64px;height:64px;margin:-32px 0 0 -32px;border-radius:50%;background:rgba(0,0,0,.45);display:grid;place-items:center;opacity:0;transition:opacity .2s;pointer-events:none}
+.slide.paused .paused-ico{opacity:1}
+.hint{position:absolute;z-index:3;white-space:nowrap;left:50%;bottom:calc(90px + env(safe-area-inset-bottom));transform:translateX(-50%);font-size:10px;color:#d8d8d4;background:rgba(20,20,22,.6);padding:7px 12px;border-radius:999px;opacity:0;transition:opacity .4s;pointer-events:none}
+.hint.on{opacity:1}
+body.lock{overflow:hidden}
 
 .panel{display:flex;flex-direction:column;gap:10px}
 .panel[hidden]{display:none}
@@ -150,11 +189,16 @@ h1 b{color:var(--red);font-weight:600}
 
   <div class="tabs mono rv" role="tablist" aria-label="Seções" data-on="projetos">
     <span class="ind" aria-hidden="true"></span>
+    <button class="tab" role="tab" id="t-conteudos" aria-controls="p-conteudos" aria-selected="false" data-tab="conteudos" tabindex="-1" hidden>CONTEÚDOS</button>
     <button class="tab" role="tab" id="t-projetos" aria-controls="p-projetos" aria-selected="true" data-tab="projetos">PROJETOS</button>
     <button class="tab" role="tab" id="t-redes" aria-controls="p-redes" aria-selected="false" data-tab="redes" tabindex="-1">REDES</button>
   </div>
 
   <div class="rv">
+    <section class="panel" id="p-conteudos" role="tabpanel" aria-labelledby="t-conteudos" hidden>
+      <div class="vgrid" id="vgrid"></div>
+    </section>
+
     <section class="panel" id="p-projetos" role="tabpanel" aria-labelledby="t-projetos">
       <a class="mod" href="https://anabtech.github.io/" target="_blank" rel="noopener">
         <img src="img/anabtech.jpg" alt="" width="240" height="240">
@@ -190,6 +234,16 @@ h1 b{color:var(--red);font-weight:600}
   <footer class="foot mono rv">© <span id="yr">2026</span> MATHEUS GARRIDO<br>EVIDÊNCIA ANTES DE OPINIÃO</footer>
 </main>
 
+<div class="player" id="player" role="dialog" aria-modal="true" aria-label="Player de vídeos">
+  <div class="feed" id="feed"></div>
+  <span class="pcount mono" id="pcount"></span>
+  <button class="pbtn pclose" id="pclose" type="button" aria-label="Fechar player">
+    <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>
+  </button>
+  <button class="pbtn pmute" id="pmute" type="button" aria-label="Ativar som"></button>
+  <span class="hint mono" id="hint">ARRASTE PARA CIMA PARA O PRÓXIMO</span>
+</div>
+
 <script>
 (function(){
   var app=document.getElementById('app'), root=document.documentElement;
@@ -209,16 +263,110 @@ h1 b{color:var(--red);font-weight:600}
   }
 
   // abas
-  var tabs=document.querySelector('.tabs'), btns=tabs.querySelectorAll('.tab');
+  var tabs=document.querySelector('.tabs'), btns=[].slice.call(tabs.querySelectorAll('.tab'));
+  function visible(){ return btns.filter(function(b){ return !b.hidden; }); }
   function select(name, focus){
-    tabs.dataset.on=name;
+    var vis=visible(), idx=0;
+    tabs.dataset.on=name; tabs.style.setProperty('--n',vis.length);
+    vis.forEach(function(b,i){ if(b.dataset.tab===name) idx=i; });
+    tabs.style.setProperty('--i',idx);
     btns.forEach(function(b){ var on=b.dataset.tab===name; b.setAttribute('aria-selected',on); b.tabIndex=on?0:-1;
       document.getElementById('p-'+b.dataset.tab).hidden=!on; if(on&&focus)b.focus(); });
   }
   btns.forEach(function(b){ b.addEventListener('click',function(){ select(b.dataset.tab); }); });
   tabs.addEventListener('keydown',function(e){
     if(e.key!=='ArrowRight'&&e.key!=='ArrowLeft')return;
-    select(tabs.dataset.on==='projetos'?'redes':'projetos', true); e.preventDefault();
+    var vis=visible(), cur=vis.findIndex(function(b){ return b.dataset.tab===tabs.dataset.on; });
+    var nx=(cur+(e.key==='ArrowRight'?1:-1)+vis.length)%vis.length;
+    select(vis[nx].dataset.tab, true); e.preventDefault();
+  });
+  select('projetos');
+
+  // ===== conteúdos (lê videos.json) =====
+  var videos=[], grid=document.getElementById('vgrid');
+  var player=document.getElementById('player'), feed=document.getElementById('feed');
+  var pcount=document.getElementById('pcount'), pmute=document.getElementById('pmute'), hint=document.getElementById('hint');
+  var muted=false, current=-1, lastFocus=null;
+  var ICO_PLAY='<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="#fff"><path d="M8 5.5v13l11-6.5z"/></svg>';
+  var ICO_ON='<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg>';
+  var ICO_OFF='<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M17 9l5 6M22 9l-5 6"/></svg>';
+  function esc(s){ return String(s==null?'':s).replace(/[&<>"']/g,function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+  function fmt(s){ s=Math.round(s||0); return Math.floor(s/60)+':'+('0'+s%60).slice(-2); }
+
+  fetch('videos.json',{cache:'no-cache'}).then(function(r){ return r.ok?r.json():[]; }).then(function(list){
+    videos=(Array.isArray(list)?list:(list.videos||[])).filter(function(v){ return v&&v.src; });
+    videos.sort(function(a,b){ return String(b.date||'').localeCompare(String(a.date||'')); });
+    if(!videos.length) return;
+    var t=document.getElementById('t-conteudos'); t.hidden=false;
+    grid.innerHTML=videos.map(function(v,i){
+      var thumb=v.poster?'<img src="'+esc(v.poster)+'" alt="" loading="lazy">':'<video src="'+esc(v.src)+'#t=0.5" muted playsinline preload="metadata"></video>';
+      return '<button class="vcard" type="button" data-i="'+i+'" style="animation-delay:'+(i*0.05)+'s">'
+        +'<span class="vthumb">'+thumb+'<span class="vnum mono">'+('0'+(i+1)).slice(-2)+'</span>'
+        +'<span class="vplay" aria-hidden="true">'+ICO_PLAY+'</span>'+(v.duration?'<span class="vdur mono">'+fmt(v.duration)+'</span>':'')+'</span>'
+        +'<span class="vtitle">'+esc(v.title||'Vídeo')+'</span>'+(v.tag?'<span class="vtag mono">'+esc(String(v.tag).toUpperCase())+'</span>':'')+'</button>';
+    }).join('');
+    grid.querySelectorAll('.vcard').forEach(function(c){ c.addEventListener('click',function(){ openPlayer(+c.dataset.i); }); });
+    feed.innerHTML=videos.map(function(v,i){
+      return '<section class="slide" data-i="'+i+'"><video playsinline preload="none" src="'+esc(v.src)+'"'+(v.poster?' poster="'+esc(v.poster)+'"':'')+'></video>'
+        +'<span class="paused-ico" aria-hidden="true">'+ICO_PLAY.replace('18','28').replace('18','28')+'</span><span class="shade" aria-hidden="true"></span>'
+        +'<div class="meta">'+(v.tag?'<span class="mono">'+esc(String(v.tag).toUpperCase())+'</span>':'')+'<h3>'+esc(v.title||'')+'</h3>'
+        +(v.instagram?'<a class="mono" href="'+esc(v.instagram)+'" target="_blank" rel="noopener">VER NO INSTAGRAM ↗</a>':'')+'</div>'
+        +'<span class="bar" aria-hidden="true"><i></i></span></section>';
+    }).join('');
+    feed.querySelectorAll('.slide').forEach(function(s){
+      var vid=s.querySelector('video'), bar=s.querySelector('.bar i'), i=+s.dataset.i;
+      vid.addEventListener('timeupdate',function(){ if(vid.duration) bar.style.width=(vid.currentTime/vid.duration*100)+'%'; });
+      vid.addEventListener('ended',function(){ if(i<videos.length-1) goTo(i+1); else { vid.currentTime=0; vid.play().catch(function(){}); } });
+      s.addEventListener('click',function(e){ if(e.target.closest('a'))return; if(vid.paused){ vid.play().catch(function(){}); s.classList.remove('paused'); } else { vid.pause(); s.classList.add('paused'); } });
+    });
+    var io=new IntersectionObserver(function(entries){
+      entries.forEach(function(en){ if(en.isIntersecting&&en.intersectionRatio>0.6) activate(+en.target.dataset.i); });
+    },{root:feed,threshold:[0.6]});
+    feed.querySelectorAll('.slide').forEach(function(s){ io.observe(s); });
+    var m=location.hash.match(/^#v=(.+)$/);
+    if(m){ var k=videos.findIndex(function(v){ return v.id===decodeURIComponent(m[1]); }); if(k>=0){ select('conteudos'); openPlayer(k); return; } }
+    select('conteudos');
+  }).catch(function(){});
+
+  function setMute(){ pmute.innerHTML=muted?ICO_OFF:ICO_ON; pmute.setAttribute('aria-label',muted?'Ativar som':'Desativar som');
+    feed.querySelectorAll('video').forEach(function(v){ v.muted=muted; }); }
+  function activate(i){
+    if(i===current) return; current=i;
+    feed.querySelectorAll('.slide').forEach(function(s){
+      var v=s.querySelector('video'), k=+s.dataset.i;
+      if(k===i){ v.preload='auto'; v.muted=muted; s.classList.remove('paused');
+        var p=v.play(); if(p&&p.catch) p.catch(function(){ muted=true; setMute(); v.play().catch(function(){ s.classList.add('paused'); }); }); }
+      else { v.pause(); if(Math.abs(k-i)===1) v.preload='auto'; }
+    });
+    pcount.textContent=('0'+(i+1)).slice(-2)+' / '+('0'+videos.length).slice(-2);
+    if(videos[i]&&videos[i].id) history.replaceState(null,'','#v='+encodeURIComponent(videos[i].id));
+  }
+  function goTo(i){ var s=feed.children[i]; if(s) feed.scrollTo({top:s.offsetTop,behavior:reduce?'auto':'smooth'}); }
+  function openPlayer(i){
+    lastFocus=document.activeElement; player.classList.add('on'); document.body.classList.add('lock');
+    setMute(); current=-1; feed.scrollTop=feed.children[i].offsetTop; activate(i);
+    document.getElementById('pclose').focus();
+    if(videos.length>1){ hint.classList.add('on'); setTimeout(function(){ hint.classList.remove('on'); },2600); }
+  }
+  function closePlayer(){
+    feed.querySelectorAll('video').forEach(function(v){ v.pause(); });
+    player.classList.remove('on'); document.body.classList.remove('lock'); current=-1;
+    history.replaceState(null,'',location.pathname); if(lastFocus) lastFocus.focus();
+  }
+  window.addEventListener('hashchange',function(){
+    var m=location.hash.match(/^#v=(.+)$/); if(!m||!videos.length) return;
+    var k=videos.findIndex(function(v){ return v.id===decodeURIComponent(m[1]); });
+    if(k<0) return;
+    if(player.classList.contains('on')) goTo(k); else { select('conteudos'); openPlayer(k); }
+  });
+  document.getElementById('pclose').addEventListener('click',closePlayer);
+  pmute.addEventListener('click',function(e){ e.stopPropagation(); muted=!muted; setMute(); });
+  document.addEventListener('keydown',function(e){
+    if(!player.classList.contains('on')) return;
+    if(e.key==='Escape') closePlayer();
+    else if(e.key==='ArrowDown'){ goTo(Math.min(current+1,videos.length-1)); e.preventDefault(); }
+    else if(e.key==='ArrowUp'){ goTo(Math.max(current-1,0)); e.preventDefault(); }
+    else if(e.key===' '){ var s=feed.children[current]; if(s) s.click(); e.preventDefault(); }
   });
 
   // brilho que segue o cursor/toque
