@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Matheus Garrido — Ciência do treino</title>
+<meta name="description" content="Fisiologia, biomecânica e bioquímica do treino em conteúdo preciso e visual. Projetos: AnabTech, Cinesiomecânica e Contaí.">
+<meta name="theme-color" content="#0a0a0b">
+<meta property="og:title" content="Matheus Garrido — Ciência do treino">
+<meta property="og:description" content="Fisiologia, biomecânica e bioquímica do treino em conteúdo preciso e visual.">
+<meta property="og:image" content="https://matheusfgarrido.github.io/img/og.jpg">
+<meta property="og:url" content="https://matheusfgarrido.github.io/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230a0a0b'/%3E%3Ctext x='10' y='43' font-family='Arial,Helvetica,sans-serif' font-weight='700' font-size='30' fill='%23f2f2f0'%3EMG%3C/text%3E%3Ccircle cx='54' cy='40' r='4' fill='%23e3172d'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+:root{
+  --bg:#0a0a0b; --panel:#121214; --panel-2:#16161a; --line:#26262a; --line-2:#323238;
+  --ink:#f2f2f0; --ink-2:#b5b5b0; --ink-3:#8a8a86; --ink-4:#5e5e5a;
+  --red:#e3172d; --red-soft:rgba(227,23,45,.14);
+  --display:'Inter Tight',system-ui,-apple-system,sans-serif;
+  --mono:'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,monospace;
+  --ease:cubic-bezier(.2,.7,.2,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%;background:var(--bg)}
+body{min-height:100vh;background:var(--bg);color:var(--ink);font-family:var(--display);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+:focus-visible{outline:2px solid var(--red);outline-offset:3px;border-radius:6px}
+
+/* grade milimetrada + brilho que segue o cursor */
+.grid{position:fixed;inset:0;pointer-events:none;z-index:0;
+  background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);
+  background-size:26px 26px;
+  -webkit-mask-image:radial-gradient(ellipse 120% 90% at 50% 20%,#000 40%,transparent 100%);mask-image:radial-gradient(ellipse 120% 90% at 50% 20%,#000 40%,transparent 100%)}
+.glow{position:fixed;width:520px;height:520px;left:var(--gx,50%);top:var(--gy,20%);transform:translate(-50%,-50%);pointer-events:none;z-index:0;
+  background:radial-gradient(circle,rgba(227,23,45,.10),transparent 62%);transition:left .4s var(--ease),top .4s var(--ease)}
+
+.wrap{position:relative;z-index:1;max-width:440px;margin:0 auto;padding:calc(22px + env(safe-area-inset-top)) 22px calc(36px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:22px}
+
+.mono{font-family:var(--mono);letter-spacing:.08em}
+.top{display:flex;justify-content:space-between;align-items:center;font-size:10.5px;color:var(--ink-3)}
+.live{display:flex;align-items:center;gap:7px}
+.dot{width:6px;height:6px;border-radius:50%;background:var(--red);box-shadow:0 0 0 0 rgba(227,23,45,.6);animation:pulse 2.4s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(227,23,45,.55)}70%{box-shadow:0 0 0 8px rgba(227,23,45,0)}100%{box-shadow:0 0 0 0 rgba(227,23,45,0)}}
+
+/* retrato */
+.photo{position:relative;aspect-ratio:4/5;max-height:520px;border-radius:4px;overflow:hidden;background:#141416;isolation:isolate}
+.photo img{width:100%;height:100%;object-fit:cover;object-position:50% 0%;display:block;transform:scale(1.06);transition:transform 1.6s var(--ease)}
+.ready .photo img{transform:scale(1)}
+.photo::after{content:"";position:absolute;left:0;right:0;bottom:0;height:38%;background:linear-gradient(to top,rgba(10,10,11,.95),rgba(10,10,11,0));z-index:2}
+.scan{position:absolute;left:0;right:0;top:0;height:2px;z-index:3;background:linear-gradient(90deg,transparent,var(--red),transparent);box-shadow:0 0 18px 2px rgba(227,23,45,.5);opacity:0}
+.ready .scan{animation:scan 2.2s var(--ease) .4s 1 forwards}
+@keyframes scan{0%{top:0;opacity:0}10%{opacity:1}85%{opacity:1}100%{top:100%;opacity:0}}
+.corner{position:absolute;width:18px;height:18px;z-index:3;border-color:var(--red);border-style:solid;border-width:0;opacity:0;transition:opacity .5s var(--ease),transform .6s var(--ease)}
+.c1{left:12px;top:12px;border-left-width:1.5px;border-top-width:1.5px;transform:translate(8px,8px)}
+.c2{right:12px;top:12px;border-right-width:1.5px;border-top-width:1.5px;transform:translate(-8px,8px)}
+.c3{left:12px;bottom:12px;border-left-width:1.5px;border-bottom-width:1.5px;transform:translate(8px,-8px)}
+.c4{right:12px;bottom:12px;border-right-width:1.5px;border-bottom-width:1.5px;transform:translate(-8px,-8px)}
+.ready .corner{opacity:1;transform:none;transition-delay:.9s}
+.cap{position:absolute;left:16px;right:16px;bottom:15px;z-index:3;display:flex;justify-content:space-between;font-size:9.5px;color:#c9c9c4}
+
+h1{font-size:clamp(42px,12vw,52px);font-weight:600;line-height:.94;letter-spacing:-.04em}
+h1 b{color:var(--red);font-weight:600}
+.lead{font-size:15.5px;line-height:1.5;color:var(--ink-2);max-width:34ch;margin-top:10px}
+.pillars{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+.pill{font-size:10px;color:var(--ink-2);border:1px solid var(--line-2);border-radius:999px;padding:6px 10px}
+
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.stat{padding:13px 0 12px;display:flex;flex-direction:column;gap:3px}
+.stat+.stat{padding-left:14px;border-left:1px solid var(--line)}
+.stat strong{font-size:23px;font-weight:600;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.stat span{font-size:9.5px;color:var(--ink-3)}
+
+/* abas */
+.tabs{position:relative;display:grid;grid-template-columns:1fr 1fr;padding:4px;background:var(--panel);border:1px solid var(--line);border-radius:11px}
+.tab{position:relative;z-index:1;min-height:42px;font-size:11px;color:var(--ink-3);transition:color .3s var(--ease)}
+.tab[aria-selected="true"]{color:var(--bg)}
+.ind{position:absolute;top:4px;bottom:4px;left:4px;width:calc(50% - 4px);background:var(--ink);border-radius:8px;transition:transform .45s var(--ease)}
+.tabs[data-on="redes"] .ind{transform:translateX(100%)}
+
+.panel{display:flex;flex-direction:column;gap:10px}
+.panel[hidden]{display:none}
+.mod{position:relative;display:flex;gap:14px;align-items:center;padding:12px;background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow:hidden;transition:border-color .3s var(--ease),transform .3s var(--ease),background .3s var(--ease)}
+.mod::before{content:"";position:absolute;inset:0;background:radial-gradient(240px circle at var(--mx,50%) var(--my,50%),rgba(227,23,45,.12),transparent 60%);opacity:0;transition:opacity .3s var(--ease)}
+.mod:hover,.mod:focus-visible{border-color:rgba(227,23,45,.7);transform:translateY(-2px);background:var(--panel-2)}
+.mod:hover::before{opacity:1}
+.mod:active{transform:scale(.985)}
+.mod img{width:60px;height:60px;border-radius:8px;object-fit:cover;flex:none;position:relative}
+.mod .txt{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px;position:relative}
+.code{font-size:9.5px;color:var(--red)}
+.name{font-size:19px;font-weight:600;letter-spacing:-.02em}
+.tag{font-size:12.5px;color:#9d9d98;line-height:1.35}
+.arr{position:relative;flex:none;color:var(--ink-3);transition:transform .3s var(--ease),color .3s var(--ease)}
+.mod:hover .arr{transform:translate(3px,-3px);color:var(--ink)}
+.soc{justify-content:space-between;padding:18px 16px}
+.soc .name{font-size:18px}
+.soc .handle{font-size:11px;color:#9d9d98;position:relative}
+.soc .ico{width:38px;height:38px;border-radius:50%;border:1px solid var(--line-2);display:grid;place-items:center;flex:none;position:relative}
+
+.foot{text-align:center;font-size:10px;color:var(--ink-4);padding-top:6px;line-height:1.7}
+
+/* entrada em cascata */
+.rv{opacity:0;transform:translateY(14px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
+.ready .rv{opacity:1;transform:none}
+.ready .rv:nth-child(1){transition-delay:.05s}.ready .rv:nth-child(2){transition-delay:.15s}.ready .rv:nth-child(3){transition-delay:.3s}
+.ready .rv:nth-child(4){transition-delay:.42s}.ready .rv:nth-child(5){transition-delay:.54s}.ready .rv:nth-child(6){transition-delay:.66s}.ready .rv:nth-child(7){transition-delay:.78s}.ready .rv:nth-child(8){transition-delay:.9s}
+.panel .mod{animation:rise .6s var(--ease) both}
+.panel .mod:nth-child(2){animation-delay:.07s}.panel .mod:nth-child(3){animation-delay:.14s}
+@keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+
+@media (min-width:700px){.wrap{padding-top:56px}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}.photo img{transform:none}.corner{opacity:1;transform:none}.glow{display:none}}
+</style>
+</head>
+<body>
+<div class="grid" aria-hidden="true"></div>
+<div class="glow" aria-hidden="true"></div>
+
+<main class="wrap" id="app">
+  <header class="top mono rv">
+    <span>MG / PERFIL</span>
+    <span class="live"><span class="dot" aria-hidden="true"></span>ESTUDANTE DE ED. FÍSICA</span>
+  </header>
+
+  <figure class="photo rv">
+    <img src="img/perfil.jpg" alt="Retrato de Matheus Garrido em estúdio" width="900" height="1125">
+    <span class="scan" aria-hidden="true"></span>
+    <span class="corner c1" aria-hidden="true"></span><span class="corner c2" aria-hidden="true"></span>
+    <span class="corner c3" aria-hidden="true"></span><span class="corner c4" aria-hidden="true"></span>
+    <figcaption class="cap mono"><span>SUBJ. 001</span><span>FISIOLOGIA DO EXERCÍCIO</span></figcaption>
+  </figure>
+
+  <section class="rv" aria-label="Apresentação">
+    <h1>Matheus<br>Garrido<b>.</b></h1>
+    <p class="lead">Traduzo a ciência do treino — fisiologia, biomecânica e bioquímica — em conteúdo preciso e visual.</p>
+    <div class="pillars mono" aria-label="Áreas">
+      <span class="pill">FISIOLOGIA</span><span class="pill">BIOMECÂNICA</span><span class="pill">BIOQUÍMICA</span>
+    </div>
+  </section>
+
+  <section class="stats rv" aria-label="Números">
+    <div class="stat"><strong data-count="4.7" data-suffix=" mil">4,7 mil</strong><span class="mono">SEGUIDORES</span></div>
+    <div class="stat"><strong data-count="3">3</strong><span class="mono">PROJETOS</span></div>
+    <div class="stat"><strong data-count="3">3</strong><span class="mono">ÁREAS</span></div>
+  </section>
+
+  <div class="tabs mono rv" role="tablist" aria-label="Seções" data-on="projetos">
+    <span class="ind" aria-hidden="true"></span>
+    <button class="tab" role="tab" id="t-projetos" aria-controls="p-projetos" aria-selected="true" data-tab="projetos">PROJETOS</button>
+    <button class="tab" role="tab" id="t-redes" aria-controls="p-redes" aria-selected="false" data-tab="redes" tabindex="-1">REDES</button>
+  </div>
+
+  <div class="rv">
+    <section class="panel" id="p-projetos" role="tabpanel" aria-labelledby="t-projetos">
+      <a class="mod" href="https://anabtech.github.io/" target="_blank" rel="noopener">
+        <img src="img/anabtech.jpg" alt="" width="240" height="240">
+        <span class="txt"><span class="code mono">P-01 · CONSULTORIA</span><span class="name">AnabTech</span><span class="tag">Hipertrofia com ciência e tecnologia</span></span>
+        <svg class="arr" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M7 17 17 7M9 7h8v8"/></svg>
+      </a>
+      <a class="mod" href="https://cinesiomecanica.com.br" target="_blank" rel="noopener">
+        <img src="img/cinesiomecanica.jpg" alt="" width="240" height="240">
+        <span class="txt"><span class="code mono">P-02 · PLATAFORMA</span><span class="name">Cinesiomecânica</span><span class="tag">Anatomia 3D que se mexe</span></span>
+        <svg class="arr" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M7 17 17 7M9 7h8v8"/></svg>
+      </a>
+      <a class="mod" href="https://contaiapp.github.io/" target="_blank" rel="noopener">
+        <img src="img/contai.jpg" alt="" width="240" height="240">
+        <span class="txt"><span class="code mono">P-03 · FERRAMENTA</span><span class="name">Contaí</span><span class="tag">Calorias e macros em segundos — grátis</span></span>
+        <svg class="arr" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M7 17 17 7M9 7h8v8"/></svg>
+      </a>
+    </section>
+
+    <section class="panel" id="p-redes" role="tabpanel" aria-labelledby="t-redes" hidden>
+      <a class="mod soc" href="https://www.instagram.com/matheusgarrido" target="_blank" rel="noopener">
+        <span class="ico" aria-hidden="true"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".7" fill="currentColor"/></svg></span>
+        <span class="txt"><span class="name">Instagram</span><span class="handle mono">@matheusgarrido</span></span>
+        <svg class="arr" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M7 17 17 7M9 7h8v8"/></svg>
+      </a>
+      <a class="mod soc" href="https://www.tiktok.com/@matheusgarridoedf" target="_blank" rel="noopener">
+        <span class="ico" aria-hidden="true"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M14 3v11.5a3.5 3.5 0 1 1-3.5-3.5"/><path d="M14 3c.4 2.6 2.2 4.3 5 4.6"/></svg></span>
+        <span class="txt"><span class="name">TikTok</span><span class="handle mono">@matheusgarridoedf</span></span>
+        <svg class="arr" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M7 17 17 7M9 7h8v8"/></svg>
+      </a>
+    </section>
+  </div>
+
+  <footer class="foot mono rv">© <span id="yr">2026</span> MATHEUS GARRIDO<br>EVIDÊNCIA ANTES DE OPINIÃO</footer>
+</main>
+
+<script>
+(function(){
+  var app=document.getElementById('app'), root=document.documentElement;
+  var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.getElementById('yr').textContent=new Date().getFullYear();
+  requestAnimationFrame(function(){ requestAnimationFrame(function(){ app.classList.add('ready'); }); });
+
+  // contadores
+  if(!reduce){
+    document.querySelectorAll('[data-count]').forEach(function(el){
+      var end=parseFloat(el.dataset.count), suf=el.dataset.suffix||'', dec=end%1?1:0, t0=null, dur=1300;
+      el.textContent=(0).toFixed(dec).replace('.',',')+suf;
+      function step(t){ if(!t0)t0=t; var p=Math.min((t-t0)/dur,1), e=1-Math.pow(1-p,3);
+        el.textContent=(end*e).toFixed(dec).replace('.',',')+suf; if(p<1)requestAnimationFrame(step); }
+      setTimeout(function(){ requestAnimationFrame(step); }, 700);
+    });
+  }
+
+  // abas
+  var tabs=document.querySelector('.tabs'), btns=tabs.querySelectorAll('.tab');
+  function select(name, focus){
+    tabs.dataset.on=name;
+    btns.forEach(function(b){ var on=b.dataset.tab===name; b.setAttribute('aria-selected',on); b.tabIndex=on?0:-1;
+      document.getElementById('p-'+b.dataset.tab).hidden=!on; if(on&&focus)b.focus(); });
+  }
+  btns.forEach(function(b){ b.addEventListener('click',function(){ select(b.dataset.tab); }); });
+  tabs.addEventListener('keydown',function(e){
+    if(e.key!=='ArrowRight'&&e.key!=='ArrowLeft')return;
+    select(tabs.dataset.on==='projetos'?'redes':'projetos', true); e.preventDefault();
+  });
+
+  // brilho que segue o cursor/toque
+  if(!reduce){
+    var glow=document.querySelector('.glow');
+    window.addEventListener('pointermove',function(e){ glow.style.setProperty('--gx',e.clientX+'px'); glow.style.setProperty('--gy',e.clientY+'px'); },{passive:true});
+    document.querySelectorAll('.mod').forEach(function(m){
+      m.addEventListener('pointermove',function(e){ var r=m.getBoundingClientRect();
+        m.style.setProperty('--mx',(e.clientX-r.left)+'px'); m.style.setProperty('--my',(e.clientY-r.top)+'px'); },{passive:true});
+    });
+  }
+})();
+</script>
+</body>
+</html>
